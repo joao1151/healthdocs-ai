@@ -44,7 +44,7 @@ onMounted(() => docs.refresh())
       </button>
     </header>
 
-    <main class="grid min-h-0 flex-1 md:grid-cols-[300px_1fr]">
+    <main class="grid min-h-0 flex-1 md:grid-cols-[300px_minmax(0,1fr)]">
       <DocumentSidebar
         :class="showLibrary ? 'block' : 'hidden md:flex'"
         :documents="docs.documents.value"

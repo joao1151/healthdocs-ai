@@ -37,8 +37,8 @@ watch(
 </script>
 
 <template>
-  <section class="flex h-full min-h-0 flex-col">
-    <div ref="scroller" class="flex-1 space-y-4 overflow-y-auto p-4 md:p-6">
+  <section class="flex h-full min-h-0 min-w-0 flex-col">
+    <div ref="scroller" class="flex-1 space-y-4 overflow-x-hidden overflow-y-auto p-4 md:p-6">
       <div v-if="!messages.length" class="mx-auto mt-8 max-w-xl text-center">
         <h2 class="text-xl font-semibold text-slate-900">Ask your documents</h2>
         <p class="mt-2 text-sm text-slate-600">

@@ -13,7 +13,7 @@ const isUser = computed(() => props.message.role === 'user')
 <template>
   <div class="flex" :class="isUser ? 'justify-end' : 'justify-start'">
     <div
-      class="max-w-[85%] rounded-2xl px-4 py-3 text-[15px] leading-relaxed"
+      class="max-w-[85%] min-w-0 break-words rounded-2xl px-4 py-3 text-[15px] leading-relaxed"
       :class="[
         isUser ? 'bg-teal-700 text-white rounded-br-sm' : 'bg-white border border-slate-200 rounded-bl-sm shadow-sm',
         message.error ? 'border-red-300 bg-red-50 text-red-800' : '',

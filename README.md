@@ -6,7 +6,7 @@ HealthDocs AI is a Retrieval-Augmented Generation (RAG) app. Upload PDFs such as
 
 **Stack:** Laravel 13 (PHP 8.3) · PostgreSQL + pgvector · Google Gemini (embeddings + generation) · Vue 3 + TypeScript + Tailwind CSS · Docker · GitHub Actions
 
-> Live demo: _add your Vercel URL here_
+> **Live demo:** [healthdocs-ai.vercel.app](https://healthdocs-ai.vercel.app) · API: [healthdocs-api.onrender.com](https://healthdocs-api.onrender.com)
 > The free API instance sleeps when idle, so the first request can take ~50 seconds.
 
 ---
