@@ -15,6 +15,9 @@ return [
         'chat_model' => env('GEMINI_CHAT_MODEL', 'gemini-3.5-flash-lite'),
         'embedding_model' => env('GEMINI_EMBEDDING_MODEL', 'gemini-embedding-001'),
         'timeout' => (int) env('GEMINI_TIMEOUT', 60),
+        // Free-tier friendly pacing for document embeddings (tokens-per-minute limits).
+        'embedding_batch_size' => (int) env('GEMINI_EMBEDDING_BATCH_SIZE', 16),
+        'embedding_batch_pause_ms' => (int) env('GEMINI_EMBEDDING_BATCH_PAUSE_MS', 12000),
     ],
 
     // Must match the vector(N) column created by the chunks migration.

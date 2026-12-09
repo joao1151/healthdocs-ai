@@ -41,6 +41,8 @@ class AppServiceProvider extends ServiceProvider
                     embeddingModel: $config['gemini']['embedding_model'],
                     dimensions: $config['dimensions'],
                     timeout: $config['gemini']['timeout'],
+                    batchSize: $config['gemini']['embedding_batch_size'],
+                    batchPauseMs: $config['gemini']['embedding_batch_pause_ms'],
                 ),
             };
         });

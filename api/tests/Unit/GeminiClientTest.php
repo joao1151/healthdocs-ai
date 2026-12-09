@@ -46,7 +46,31 @@ class GeminiClientTest extends TestCase
         Http::fake(['*' => Http::response(['error' => ['message' => 'quota']], 429)]);
         $this->expectExceptionMessage('rate limit');
 
-        (new GeminiClient('k', 'https://example.test', 'chat', 'embed', 2, 5))->generate('s', 'p');
+        (new GeminiClient('k', 'https://example.test', 'chat', 'embed', 2, 5, rateLimitBackoffSeconds: [0]))->embed(['x']);
+    }
+
+    public function test_a_rate_limited_request_is_retried_before_failing(): void
+    {
+        Http::fake(['*' => Http::sequence()
+            ->push(['error' => ['message' => 'quota']], 429)
+            ->push(['embeddings' => [['values' => [1, 0]]]])]);
+
+        $client = new GeminiClient('k', 'https://example.test', 'chat', 'embed', 2, 5, rateLimitBackoffSeconds: [0]);
+
+        $this->assertSame([[1.0, 0.0]], $client->embed(['x']));
+        Http::assertSentCount(2);
+    }
+
+    public function test_large_documents_are_embedded_in_small_batches(): void
+    {
+        Http::fake(['*' => fn (Request $r) => Http::response([
+            'embeddings' => array_fill(0, count($r['requests']), ['values' => [1, 0]]),
+        ])]);
+
+        $client = new GeminiClient('k', 'https://example.test', 'chat', 'embed', 2, 5, batchSize: 3, batchPauseMs: 0);
+
+        $this->assertCount(7, $client->embed(array_fill(0, 7, 'text')));
+        Http::assertSentCount(3);
     }
 
     private function client(): GeminiClient
