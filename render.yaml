@@ -1,0 +1,24 @@
+# Render Blueprint: deploys the Laravel API from ./api as a free Docker web service.
+services:
+  - type: web
+    name: healthdocs-api
+    runtime: docker
+    plan: free
+    rootDir: api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    envVars:
+      - key: APP_KEY
+        generateValue: true
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL          # Neon connection string (paste it in the Render dashboard)
+        sync: false
+      - key: GEMINI_API_KEY  # paste it in the Render dashboard
+        sync: false
+      - key: FRONTEND_URL    # your Vercel URL, e.g. https://healthdocs-ai.vercel.app
+        sync: false
+      - key: FRONTEND_ORIGIN_PATTERN
+        value: ^https://healthdocs-ai(-[a-z0-9-]+)?\.vercel\.app$
+      - key: RAG_IMPORT_SAMPLES_ON_BOOT
+        value: "true"
